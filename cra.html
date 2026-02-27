@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern City RP | صناع المحتوى</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #020205;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background-image: url('https://media.discordapp.net/attachments/1307855914421715045/1476598640083599485/standard_6.gif?ex=69a1b525&is=69a063a5&hm=13a2872bdaeb39b49e4cbc9d4a12f6fcae9a6add17b4d53f85a656d3834987ad&=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(2, 2, 5, 0.8) 0%, rgba(2, 2, 5, 0.98) 100%);
+            z-index: -1;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .creator-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .creator-card:hover {
+            transform: translateY(-15px);
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .creator-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #a855f7;
+            padding: 4px;
+            object-fit: cover;
+        }
+
+        /* تنسيق أيقونات السوشيال ميديا */
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: 0.3s;
+            filter: grayscale(1);
+        }
+        .creator-card:hover .social-link {
+            filter: grayscale(0);
+        }
+        .social-link:hover {
+            transform: scale(1.2);
+            background: #a855f7;
+        }
+
+        .nav-item {
+            position: relative;
+            font-weight: 700;
+            color: #d1d5db;
+            transition: 0.3s;
+        }
+        .nav-item:hover, .nav-item.active {
+            color: #a855f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container"></div>
+    <div class="overlay"></div>
+
+    <nav class="fixed top-0 w-full z-50 nav-glass px-10 py-5 flex justify-between items-center">
+        <div class="flex items-center">
+            <span style="font-family: 'Orbitron';" class="text-2xl font-black tracking-widest text-white uppercase">
+                Modern<span class="text-purple-500">City</span>
+            </span>
+        </div>
+
+        <div class="flex gap-10 items-center">
+            <a href="Untitled-1.html" class="hover:text-purple-400 transition">الرئيسية</a>
+            <a href="rules.html" class="hover:text-purple-400 transition">القوانين</a>
+            <a href="shop.html" class="text-purple-500 border-b-2 border-purple-500 pb-1">المتجر الحصري</a>
+            <a href="cra.html" class="hover:text-purple-400 transition">صناع المحتوى</a>
+        </div>
+        
+        <a href="https://discord.gg/N9h7nPHDdW" class="bg-[#5865f2] px-6 py-2 rounded-xl text-sm font-black hover:bg-[#4752c4] transition">
+            الدعم الفني
+        </a>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 container mx-auto">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-black mb-4 uppercase">نجوم <span class="text-purple-500">MODERN CITY</span></h1>
+            <p class="text-gray-400 font-bold">المبدعون الذين ينقلون قصص المدينة إلى العالم</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div class="creator-card p-8 flex flex-col items-center text-center">
+                <img src="https://yt3.googleusercontent.com/kqj3kGmjasHI-kTThFqvCwR3vEj0IQKIwJvWA_GvkdoyroihiPsx96sqr7pwhLrd-papK7qAMA=s160-c-k-c0x00ffffff-no-rj" class="creator-img mb-6 shadow-2xl">
+                <h3 class="text-2xl font-black mb-1">KATSENO</h3>
+                <p class="text-purple-400 text-sm font-bold mb-6">صانع محتوى سينمائي</p>
+                
+                <div class="flex flex-wrap justify-center gap-3 mt-auto">
+                    <a href="https://www.youtube.com/live/VKITKCNLR7k?si=fPSLkQy7Zutv_FAB" class="social-link" title="YouTube"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="20"></a>
+                    <a href="https://www.instagram.com/katseno_official/" class="social-link" title="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="20"></a>
+                </div>
+            </div>
+
+            <div class="creator-card p-8 flex flex-col items-center text-center">
+                <img src="https://images-ext-1.discordapp.net/external/E1EKkY1iaHFS_gPOwmbyvAXzf6crGkWtd5r5055bz9M/https/files.kick.com/images/user/42819192/profile_image/conversion/a90b5763-1f4b-43d3-917e-189f06296e66-fullsize.webp?format=webp" class="creator-img mb-6 shadow-2xl">
+                <h3 class="text-2xl font-black mb-1">sk-35p1</h3>
+                <p class="text-purple-400 text-sm font-bold mb-6">صانع محتوى سينمائي</p>
+                
+                <div class="flex flex-wrap justify-center gap-3 mt-auto">
+                    <a href="https://kick.com/sk-35p1" class="social-link" title="kick"><img src="https://img.freepik.com/premium-vector/kick-logo-vector-download-kick-streaming-icon-logo-vector-eps_691560-10815.jpg" width="20"></a>
+                    <a href="https://discord.gg/BKDjaBYx" class="social-link" title="Discord"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" width="20"></a>
+
+                </div>
+            </div>
+
+            <div class="creator-card p-8 flex flex-col items-center text-center">
+                <img src="https://files.kick.com/images/user/33611443/profile_image/conversion/81dc84de-9842-4cb8-b91f-82d477507184-fullsize.webp" class="creator-img mb-6 shadow-2xl">
+                <h3 class="text-2xl font-black mb-1">ghostmx12</h3>
+                <p class="text-purple-400 text-sm font-bold mb-6">صانع محتوى سينمائي</p>
+                
+                <div class="flex flex-wrap justify-center gap-3 mt-auto">
+                    <a href="https://kick.com/ghostmx12" class="social-link" title="kick"><img src="https://img.freepik.com/premium-vector/kick-logo-vector-download-kick-streaming-icon-logo-vector-eps_691560-10815.jpg" width="20"></a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-10 border-t border-white/5 bg-black/50">
+        <p class="text-gray-500 text-sm">Modern City RP - 2026</p>
+    </footer>
+
+</body>
+</html>

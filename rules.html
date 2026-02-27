@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern City RP | القوانين</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #020205;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* الخلفية المتحركة (نفس الهوية) */
+        .background-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background-image: url('https://media.discordapp.net/attachments/1307855914421715045/1476598640083599485/standard_6.gif?ex=69a1b525&is=69a063a5&hm=13a2872bdaeb39b49e4cbc9d4a12f6fcae9a6add17b4d53f85a656d3834987ad&=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(2, 2, 5, 0.8) 0%, rgba(2, 2, 5, 0.98) 100%);
+            z-index: -1;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* تنسيق الأقسام */
+        .rule-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .rule-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .rule-header:hover {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0 1.5rem;
+            color: #9ca3af;
+            line-height: 1.8;
+        }
+
+        /* عند فتح القسم */
+        .rule-section.active .rule-content {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .rule-section.active {
+            border-color: #a855f7;
+        }
+
+        .nav-item {
+            position: relative;
+            font-weight: 700;
+            color: #d1d5db;
+            transition: 0.3s;
+        }
+        .nav-item:hover, .nav-item.active {
+            color: #a855f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container"></div>
+    <div class="overlay"></div>
+
+    <nav class="fixed top-0 w-full z-50 nav-glass px-10 py-5 flex justify-between items-center">
+        <div class="flex items-center">
+            <span style="font-family: 'Orbitron';" class="text-2xl font-black tracking-widest text-white uppercase">
+                Modern<span class="text-purple-500">City</span>
+            </span>
+        </div>
+
+        <div class="flex gap-10 items-center">
+            <a href="Untitled-1.html" class="hover:text-purple-400 transition">الرئيسية</a>
+            <a href="rules.html" class="hover:text-purple-400 transition">القوانين</a>
+            <a href="shop.html" class="text-purple-500 border-b-2 border-purple-500 pb-1">المتجر الحصري</a>
+            <a href="cra.html" class="hover:text-purple-400 transition">صناع المحتوى</a>
+        </div>
+        
+        <a href="https://discord.gg/N9h7nPHDdW" class="bg-[#5865f2] px-6 py-2 rounded-xl text-sm font-black hover:bg-[#4752c4] transition">
+            الدعم الفني
+        </a>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-black mb-4 uppercase tracking-tighter">قوانين <span class="text-purple-500">المدينة</span></h1>
+            <p class="text-gray-400 font-bold">يجب على جميع المواطنين الالتزام بالقوانين لتجنب العقوبات</p>
+        </div>
+
+        <div id="rules-container">
+            
+            <div class="rule-section">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <span>1. القوانين العامة (General Rules)</span>
+                    <span class="text-purple-500 text-2xl">+</span>
+                </div>
+                <div class="rule-content">
+                    * يمنع منعاً باتاً استغلال الثغرات البرمجية (Glitch) ويجب الإبلاغ عنها.<br>
+                    * يجب أن يكون اسمك في الديسكورد مطابقاً لاسمك داخل اللعبة.<br>
+                    * يمنع الخروج من السيناريو (Out of Character) مهما كان السبب.<br>
+                    * الاحترام المتبادل بين اللاعبين والإدارة هو أساس السيرفر.
+                </div>
+            </div>
+
+            <div class="rule-section">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <span>2. قوانين السرقة والسطو</span>
+                    <span class="text-purple-500 text-2xl">+</span>
+                </div>
+                <div class="rule-content">
+                    * يجب تواجد عدد محدد من العساكر (مثلاً 4) للقيام بعملية سطو كبرى.<br>
+                    * يمنع سرقة سيارات الإسعاف أو الشرطة في أي حال من الأحوال.<br>
+                    * لا يسمح ببدء سيناريو سطو قبل موعد "الريستارت" بـ 30 دقيقة.
+                </div>
+            </div>
+
+            <div class="rule-section">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <span>3. قوانين القتال والموت (RDM/VDM)</span>
+                    <span class="text-purple-500 text-2xl">+</span>
+                </div>
+                <div class="rule-content">
+                    * يمنع قتل أي شخص دون وجود سبب منطقي وسيناريو مسبق (RDM).<br>
+                    * يمنع استخدام المركبات كأداة للدهس والقتل العشوائي (VDM).<br>
+                    * في حال موتك بشكل كامل، يجب عليك نسيان السيناريو الذي أدى لموتك.
+                </div>
+            </div>
+
+            <div class="rule-section">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <span>4. المناطق الآمنة (Safe Zones)</span>
+                    <span class="text-purple-500 text-2xl">+</span>
+                </div>
+                <div class="rule-content">
+                    * تعتبر المستشفيات، مراكز الشرطة، والمطار مناطق آمنة تماماً.<br>
+                    * يمنع القيام بأي عمليات خطف أو قتال داخل هذه المناطق.<br>
+                    * يمنع الهروب للمناطق الآمنة أثناء مطاردة مفعلة.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 p-6 bg-purple-500/10 border border-purple-500/20 rounded-2xl text-center">
+            <p class="text-sm text-gray-300">مخالفة هذه القوانين قد تؤدي إلى النفي من المدينة (Ban). الإدارة لها الحق في تعديل القوانين في أي وقت.</p>
+        </div>
+    </main>
+
+    <footer class="text-center py-10 border-t border-white/5 bg-black/50">
+        <p class="text-gray-500 text-sm">Modern City RP - القوانين هي سر جودة الرول بلاي</p>
+    </footer>
+
+    <script>
+        function toggleRule(header) {
+            const section = header.parentElement;
+            const isOpen = section.classList.contains('active');
+            
+            // إغلاق جميع الأقسام الأخرى (اختياري)
+            document.querySelectorAll('.rule-section').forEach(s => s.classList.remove('active'));
+            
+            // فتح أو إغلاق القسم الحالي
+            if (!isOpen) {
+                section.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
